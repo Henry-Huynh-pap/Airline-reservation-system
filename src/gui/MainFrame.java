@@ -14,8 +14,8 @@ public class MainFrame extends JFrame{
         setLocationRelativeTo(null);
 
         JTabbedPane tabs = new JTabbedPane();
-        tabs.addTab("Flight", new JPanel());
-        tabs.addTab("Booking tickets", new JPanel());
+        tabs.addTab("Flight", new FlightPanel(flightService));
+        //tabs.addTab("Booking tickets", new BookingPanel(bookingService));
         add(tabs);
     }
 }
