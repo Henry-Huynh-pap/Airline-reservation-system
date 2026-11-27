@@ -15,7 +15,7 @@ public class MainFrame extends JFrame{
 
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Flight", new FlightPanel(flightService));
-        //tabs.addTab("Booking tickets", new BookingPanel(bookingService));
+        tabs.addTab("Booking tickets", new BookingPanel(bookingService));
         add(tabs);
     }
 }
