@@ -1,11 +1,12 @@
 package gui;
 
-import model.TicketClass;
+import model.*;
 import service.BookingService;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.List;
 
 public class BookingPanel extends JPanel {
     private final BookingService bookingService;
@@ -59,14 +60,55 @@ public class BookingPanel extends JPanel {
     }
 
     private void bookTicket(){
-
+        try{
+            int fLightId = readInt(flightIdField,"Flight ID");
+            int passengerId = readInt(passengerIdField, "Passenger ID");
+            String seatNumber = seatField.getText().trim();
+            TicketClass ticketClass = (TicketClass) ticketClassBox.getSelectedItem();
+            Booking booking = bookingService.bookTicket(fLightId,passengerId,seatNumber,ticketClass);
+            JOptionPane.showMessageDialog(this,
+                    "Booking successful: Flight ID: " + booking.getFlightId() + ", Passenger ID: " + booking.getPassengerId()
+                            + ", Seat " + booking.getSeatNumber() + " , Ticket class: " + booking.getTicketClass(),
+                            "Success",JOptionPane.INFORMATION_MESSAGE);
+            loadBooking();
+        }
+        catch(Exception e){
+            showError(e);
+        }
     }
 
     private void loadBooking(){
+        try{
+            int passengerId = readInt(passengerIdField,"Passenger ID");
+            List<Booking> bookings = bookingService.getBookingsByPassenger(passengerId);
+            tableModel.setRowCount(0);
 
+            for(Booking b : bookings){
+                tableModel.addRow(new Object[]{
+                        b.getBookingId(),b.getFlightId(),b.getSeatNumber(),
+                        b.getTicketClass(),b.getPrice(),b.getStatus(),
+                });
+            }
+        }
+        catch(Exception e){
+            showError(e);
+        }
     }
 
     private void cancelSelected(){
 
+    }
+
+    private int readInt(JTextField field, String label){
+        try{
+            return Integer.parseInt(field.getText().trim());
+        }
+        catch(NumberFormatException e){
+            throw new IllegalArgumentException(label + " must be prime number");
+        }
+    }
+
+    private void showError(Exception e){
+        JOptionPane.showMessageDialog(this,e.getMessage(),"Error",JOptionPane.WARNING_MESSAGE);
     }
 }
