@@ -38,7 +38,7 @@ public class FlightPanel extends JPanel{
 
         add(searchBar, BorderLayout.NORTH);
 
-        String[] columns = {"Flight ID", "From", "To", "Departure Time", "Available Seats", "Price"};
+        String[] columns = {"Flight ID","Flight Code", "From", "To", "Departure Time", "Available Seats", "Price"};
 
         tableModel = new DefaultTableModel(columns, 0);
 
@@ -76,6 +76,7 @@ public class FlightPanel extends JPanel{
 
         for(Flight f : flights){
             tableModel.addRow(new Object[]{
+                f.getFlightId(),
                 f.getFlightCode(),
                 f.getOrigin(),
                 f.getDestination(),

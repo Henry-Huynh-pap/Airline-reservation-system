@@ -68,7 +68,7 @@ public class BookingPanel extends JPanel {
             Booking booking = bookingService.bookTicket(fLightId,passengerId,seatNumber,ticketClass);
             JOptionPane.showMessageDialog(this,
                     "Booking successful: Flight ID: " + booking.getFlightId() + ", Passenger ID: " + booking.getPassengerId()
-                            + ", Seat " + booking.getSeatNumber() + " , Ticket class: " + booking.getTicketClass(),
+                            + ", Seat " + booking.getSeatNumber() + ", Ticket class: " + booking.getTicketClass(),
                             "Success",JOptionPane.INFORMATION_MESSAGE);
             loadBooking();
         }
@@ -104,11 +104,11 @@ public class BookingPanel extends JPanel {
             return Integer.parseInt(field.getText().trim());
         }
         catch(NumberFormatException e){
-            throw new IllegalArgumentException(label + " must be prime number");
+            throw new IllegalArgumentException(label + " must be a whole number");
         }
     }
 
     private void showError(Exception e){
-        JOptionPane.showMessageDialog(this,e.getMessage(),"Error",JOptionPane.WARNING_MESSAGE);
+        JOptionPane.showMessageDialog(this,e.getMessage(),"Error",JOptionPane.ERROR_MESSAGE);
     }
 }
