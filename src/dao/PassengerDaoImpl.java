@@ -71,27 +71,27 @@ public class PassengerDaoImpl implements PassengerDao {
         return null;
     }
 
-    @Override
-    public boolean insert(Passenger p) {
-
-        String sql = "INSERT INTO passengers (full_name, id_number, phone, email) "
-                   + "VALUES (?, ?, ?, ?)";
-
-        try(Connection connection = DBConnection.getConnection();
-            PreparedStatement ps = connection.prepareStatement(sql)) {
-
-            ps.setString(1,p.getFullName());
-            ps.setString(2,p.getIdNumber());
-            ps.setString(3, p.getPhone());
-            ps.setString(4,p.getEmail());
-
-            return ps.executeUpdate() > 0;
-        }
-        catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
+//    @Override
+//    public boolean insert(Passenger p) {
+//
+//        String sql = "INSERT INTO passengers (full_name, id_number, phone, email) "
+//                   + "VALUES (?, ?, ?, ?)";
+//
+//        try(Connection connection = DBConnection.getConnection();
+//            PreparedStatement ps = connection.prepareStatement(sql)) {
+//
+//            ps.setString(1,p.getFullName());
+//            ps.setString(2,p.getIdNumber());
+//            ps.setString(3, p.getPhone());
+//            ps.setString(4,p.getEmail());
+//
+//            return ps.executeUpdate() > 0;
+//        }
+//        catch (SQLException e) {
+//            e.printStackTrace();
+//            return false;
+//        }
+//    }
 
     private Passenger mapRow(ResultSet rs) throws SQLException{
         Passenger p = new Passenger();
@@ -99,7 +99,6 @@ public class PassengerDaoImpl implements PassengerDao {
         p.setFullName(rs.getString("full_name"));
         p.setIdNumber(rs.getString("id_number"));
         p.setPhone(rs.getString("phone"));
-        p.setEmail(rs.getString("email"));
         return p;
     }
 }

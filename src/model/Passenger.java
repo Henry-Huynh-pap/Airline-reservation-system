@@ -2,21 +2,29 @@ package model;
 
 public class Passenger {
     private int passengerID;
+    private int userId;
     private String fullName;
     private String idNumber;
     private String phone;
-    private String email;
 
     public Passenger(){
 
     }
 
-    public Passenger(int passengerID, String fullName, String idNumber, String phone, String email) {
+    public Passenger(int passengerID, int userId,String fullName, String idNumber, String phone) {
         this.passengerID = passengerID;
+        this.userId = userId;
         this.fullName = fullName;
         this.idNumber = idNumber;
         this.phone = phone;
-        this.email = email;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 
     public int getPassengerID() {
@@ -51,13 +59,6 @@ public class Passenger {
         this.phone = phone;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
 
     @Override
     public String toString() {
@@ -65,8 +66,6 @@ public class Passenger {
                 "passengerID=" + passengerID +
                 ", fullName='" + fullName + '\'' +
                 ", idNumber='" + idNumber + '\'' +
-                ", phone='" + phone + '\'' +
-                ", email='" + email + '\'' +
-                '}';
+                ", phone='" + phone ;
     }
 }
