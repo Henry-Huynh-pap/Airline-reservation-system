@@ -7,7 +7,9 @@ import model.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.time.*;
 
 public class FlightPanel extends JPanel{
     private final FlightService flightService;
@@ -62,12 +64,31 @@ public class FlightPanel extends JPanel{
     private void searchFlights(){
         String origin = originField.getText().trim();
         String destination = destinationField.getText().trim();
-        String date = dateField.getText().trim();
+        String dateText = dateField.getText().trim();
 
-        if(origin.isEmpty() || destination.isEmpty() || date.isEmpty()){
+        if(origin.isEmpty() || destination.isEmpty() || dateText.isEmpty()){
             JOptionPane.showMessageDialog(this,"Please enter all required fields: from, to, and date."
-                                                                      ,"Missing information",JOptionPane.WARNING_MESSAGE);
+                    ,"Missing information",JOptionPane.WARNING_MESSAGE);
             return;
+        }
+
+        try{
+            LocalDate date = LocalDate.parse(dateText);
+            List<Flight> flights = flightService.searchFlights(origin, destination, date);
+
+            showFLights(flights);
+
+            if(flights.isEmpty()){
+                JOptionPane.showMessageDialog(this,"No flights found",
+                        "Result",JOptionPane.INFORMATION_MESSAGE);
+            }
+        }
+        catch(DateTimeParseException e){
+            JOptionPane.showMessageDialog(this,"Date must be in format yyyy-MM-dd, e.g. 2026-12-20",
+                    "Invalid date",JOptionPane.WARNING_MESSAGE);
+        }
+        catch(Exception e){
+            showError(e);
         }
     }
 
@@ -88,7 +109,7 @@ public class FlightPanel extends JPanel{
     }
 
     public void showError(Exception e){
-        JOptionPane.showMessageDialog(this,e.getMessage(),"Cannot save",JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this,e.getMessage(),"Error",JOptionPane.ERROR_MESSAGE);
     }
 }
 

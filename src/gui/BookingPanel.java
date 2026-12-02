@@ -96,7 +96,31 @@ public class BookingPanel extends JPanel {
     }
 
     private void cancelSelected(){
+        int row = table.getSelectedRow();
 
+        if(row == -1){
+            JOptionPane.showMessageDialog(this,"Please select a ticket in the table first"
+                                            ,"No ticket selected",JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int bookingId = (int) table.getValueAt(row,0);
+
+        int answer = JOptionPane.showConfirmDialog(this,"Cancel ticket " + bookingId + "?",
+                                                    "Confirm",JOptionPane.YES_NO_OPTION);
+        if(answer != JOptionPane.YES_OPTION){
+            return;
+        }
+
+        try{
+            bookingService.cancelBooking(bookingId);
+            JOptionPane.showMessageDialog(this,"Ticket cancelled",
+                                            "Success",JOptionPane.INFORMATION_MESSAGE);
+            loadBooking();
+        }
+        catch(Exception e){
+            showError(e);
+        }
     }
 
     private int readInt(JTextField field, String label){
